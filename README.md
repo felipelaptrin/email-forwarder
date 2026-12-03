@@ -40,12 +40,14 @@ Make sure to do all these steps in the email accounts you want to secure, in my 
 
 ### Infrastructure deployment
 
-To make the development live easier I set up [DevBox](https://www.jetify.com/devbox/docs/) in the project. So you only need to have DevBox installed and run `devbox shell` to install all the dependencies of the project (NodeJS, Yarn...).
+To make the development life easier I set up [mise](https://mise.jdx.dev/) in the project. So you only need to have mise installed and [activated in your shell](https://mise.jdx.dev/getting-started.html) to get all the tools of the project (Python, NodeJS, Yarn).
 
-1) Install the dependencies
+1) Install the tools and the Python dependencies
 
 ```sh
-devbox shell
+mise trust
+mise install
+mise run init
 ```
 
 2) Move to the `infrastructure` folder

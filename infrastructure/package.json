@@ -12,28 +12,28 @@
     "prettier:fix": "prettier --write src/"
   },
   "dependencies": {
-    "aws-cdk": "^2.139.0",
-    "aws-cdk-lib": "^2.139.0",
-    "constructs": "^10.3.0",
+    "aws-cdk": "^2.1149.0",
+    "aws-cdk-lib": "^2.278.0",
+    "constructs": "^10.8.1",
     "source-map-support": "^0.5.21",
     "ts-node": "^10.9.2"
   },
   "devDependencies": {
-    "@eslint/js": "^9.1.1",
-    "@types/jest": "^29.5.12",
-    "@types/node": "^20.12.7",
-    "eslint": "^9.1.1",
-    "prettier": "^3.2.5",
-    "ts-jest": "^29.1.2",
-    "typescript": "^5.4.5",
-    "typescript-eslint": "^7.7.1"
+    "@eslint/js": "^10.0.1",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^26.6.11",
+    "eslint": "^10.16.0",
+    "prettier": "^3.10.1",
+    "ts-jest": "^29.4.15",
+    "typescript": "~6.0",
+    "typescript-eslint": "^8.74.0"
   },
   "prettier": {
     "printWidth": 120
   },
   "engines": {
     "npm": "please-use-yarn",
-    "node": ">=18",
+    "node": ">=26",
     "yarn": "~1.22.0 <2"
   }
 }

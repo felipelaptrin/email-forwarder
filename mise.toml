@@ -1,0 +1,18 @@
+[settings]
+lockfile = true
+
+[tools]
+python = "3.13"
+node = "26.14.0"
+yarn = "1.22.22"
+
+[env]
+LOCAL_DEVELOPMENT = "TRUE"
+_.python.venv = { path = "venv", create = true }
+
+[tasks.init]
+description = "Install the Lambda Python dependencies into the venv"
+run = [
+  "python -m ensurepip",
+  "python -m pip install -r lambda/requirements.txt",
+]

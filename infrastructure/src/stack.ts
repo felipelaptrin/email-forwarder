@@ -1,4 +1,4 @@
-import { Duration, Stack, StackProps, Tags } from "aws-cdk-lib";
+import { Duration, RemovalPolicy, Stack, StackProps, Tags } from "aws-cdk-lib";
 import { Construct } from "constructs";
 import { DockerImageFunction, DockerImageCode } from "aws-cdk-lib/aws-lambda";
 import path from "path";
@@ -8,7 +8,7 @@ import { Rule, RuleTargetInput, Schedule } from "aws-cdk-lib/aws-events";
 import { LambdaFunction } from "aws-cdk-lib/aws-events-targets";
 import { Topic } from "aws-cdk-lib/aws-sns";
 import { EmailSubscription } from "aws-cdk-lib/aws-sns-subscriptions";
-import { RetentionDays } from "aws-cdk-lib/aws-logs";
+import { LogGroup, RetentionDays } from "aws-cdk-lib/aws-logs";
 
 export class EmailForwarderStack extends Stack {
   constructor(scope: Construct, id: string, config: InfraConfig, props?: StackProps) {
@@ -18,6 +18,12 @@ export class EmailForwarderStack extends Stack {
       topicName: "email-forwarder",
     });
     topic.addSubscription(new EmailSubscription(config.targetEmail));
+
+    const logGroup = new LogGroup(this, "LambdaLogGroup", {
+      logGroupName: "/email-forwarder/lambda",
+      retention: RetentionDays.ONE_WEEK,
+      removalPolicy: RemovalPolicy.DESTROY,
+    });
 
     const lambda = new DockerImageFunction(this, "Lambda", {
       description:
@@ -31,7 +37,7 @@ export class EmailForwarderStack extends Stack {
       memorySize: config.lambda.memoryInMiB,
       deadLetterTopic: topic,
       architecture: config.lambda.architecture,
-      logRetention: RetentionDays.ONE_WEEK
+      logGroup,
     });
     topic.grantPublish(lambda);
 
